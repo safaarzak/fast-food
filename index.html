@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم وجباتي - طعم عراقي أصيل</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:";
+</head>
+<body>
+
+    <header>
+        <div class="logo">🍔 وجباتي السريعة</div>
+        <nav>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 السلة (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ألف عافية وية وجباتنا! 🍟</h1>
+            <p>أطيب برجر وبيتزا في العراق، توصيل حار وسريع.</p>
+            <a href="#menu" class="cta-btn">شوف القائمة</a>
+        </div>
+    </section>
+
+    <main id="menu">
+        <h2 class="section-title">قائمة الطعام</h2>
+        <div class="menu-grid">
+            
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500" alt="برجر">
+                <div class="info">
+                    <h3>برجر لحم كلاسيك</h3>
+                    <p>لحم عراقي طازج مع الخضروات.</p>
+                    <span class="price">7,000 د.ع</span>
+                    <button onclick="addToCart('برجر لحم كلاسيك', 7000, this)">أضف للسلة</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500" alt="بيتزا">
+                <div class="info">
+                    <h3>بيتزا عائلية</h3>
+                    <p>عجينة هشة بجبنة الموزاريلا الغنية.</p>
+                    <span class="price">12,000 د.ع</span>
+                    <button onclick="addToCart('بيتزا عائلية', 12000, this)">أضف للسلة</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?q=80&w=500" alt="بطاطس">
+                <div class="info">
+                    <h3>فنجر (بطاطس)</h3>
+                    <p>بطاطس مقرمشة مع بهارات خاصة.</p>
+                    <span class="price">3,000 د.ع</span>
+                    <button onclick="addToCart('فنجر بطاطس', 3000, this)">أضف للسلة</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="cart-sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <h3>طلباتك 📋</h3>
+        <button onclick="toggleCart()" class="close-btn">&times;</button>
+    </div>
+    
+    <div id="cart-items-list" class="cart-items">
+        </div>
+
+    <div class="cart-footer">
+        <div class="total-row">
+            <span>المجموع الكلي:</span>
+            <span id="total-price">0</span> د.ع
+        </div>
+        <button class="checkout-btn">تأكيد الطلب</button>
+    </div>
+</div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
